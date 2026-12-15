@@ -283,6 +283,8 @@ based on their answers. Do not skip this step — undocumented expectations beco
 
 #### Generic tests — in `_schema.yml`, `_dim_configs.yml`, or `_fct_configs.yml`
 
+`arguments:` needs dbt-core 1.10.8 or later; on older versions put `values`, `to` and `field` directly under the test name.
+
 ```yaml
 columns:
   - name: order_id
@@ -294,14 +296,16 @@ columns:
     data_tests:
       - not_null
       - accepted_values:
-          values: ['pending', 'confirmed', 'cancelled']
+          arguments:
+            values: ['pending', 'confirmed', 'cancelled']
 
   - name: customer_key
     data_tests:
       - not_null
       - relationships:
-          to: ref('dim_customer')
-          field: customer_key
+          arguments:
+            to: ref('dim_customer')
+            field: customer_key
 ```
 
 #### Singular tests — for custom logic, one SQL file per test in `tests/`
